@@ -1,0 +1,120 @@
+/* ==========================================================
+   Global design tokens + base reset
+   (replaces the unused Vite starter styles)
+   ========================================================== */
+:root {
+  --primary: #4c5fd5;
+  --primary-600: #3f50c0;
+  --primary-700: #3341a3;
+  --primary-50: #eef0fd;
+  --primary-100: #dfe3fb;
+
+  --navy: #0f1a3a;
+  --navy-2: #162452;
+
+  --bg: #f3f5fb;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --border: #e3e8f2;
+  --border-strong: #cfd6e6;
+
+  --text: #1e2a4a;
+  --text-muted: #64708a;
+  --text-faint: #94a0b8;
+
+  --success: #15803d;
+  --success-bg: #e8f7ee;
+  --warning: #b45309;
+  --warning-bg: #fef3e2;
+  --danger: #dc2626;
+  --danger-bg: #fdecec;
+  --info: #0369a1;
+  --info-bg: #e6f3fb;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 26, 58, 0.06);
+  --shadow: 0 4px 14px rgba(15, 26, 58, 0.07);
+  --shadow-lg: 0 18px 48px rgba(15, 26, 58, 0.22);
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+
+  --sidebar-w: 260px;
+  --topbar-h: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, p {
+  margin: 0;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
