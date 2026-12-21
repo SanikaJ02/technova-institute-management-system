@@ -1,34 +1,84 @@
-# institution-management-system
-Institution Management System using Spring Boot, MongoDB and React
+# TechNova Institute – Institution Management System
 
-## Roles and access
+A full-stack web application that runs a training institute's day-to-day work: admissions, batches, faculty, attendance and fees. It has separate portals for **Admin**, **Faculty** and **Student**, protected by JWT authentication and role-based access control.
 
-| Role | Gets in by | Can use |
-|------|-----------|---------|
-| ADMIN | created at start-up (`app.admin.*`) | everything under `/batches`, `/student`, `/faculty`, `/attendance`, `/payment`, `/admissions` |
-| FACULTY | **created by the admin** (Faculty page -> "Create login") | `/faculty-portal/**` only: own batches, own students, mark/view attendance |
-| STUDENT | public registration on `/register` | `/admissions/**` (apply, own applications), `/student-portal/summary` (own batch, fees, attendance) |
+**Tech stack:** Java 21 · Spring Boot · Spring Security (JWT) · MongoDB · React · Vite · REST APIs · Docker
 
-Faculty accounts are never self-registered. The login email is the faculty record's email and the
-admin sets a temporary password. Faculty endpoints never take a faculty id: the server always uses
-the logged-in faculty member, so a faculty member cannot reach another faculty member's batches.
+---
 
-## Batch details and sample data
+## Screenshots
 
-A batch has optional `schedule`, `startDate`, `duration` and `syllabus` (one topic per line), edited in
-Admin -> Batches. On start-up `DemoBatchSeeder` adds these details to existing Python / Java / PPA
-batches that have no syllabus yet and creates a "Full Stack Web Development" batch if missing
-(fees and faculty of existing batches are never changed). Set `app.seed.demo-batches=false` to disable it.
+| Login | Admin Dashboard |
+|---|---|
+| ![Login](screenshots/login.png) | ![Admin Dashboard](screenshots/admin-dashboard.png) |
 
-## Data safety rules
+| Student Dashboard | Faculty Dashboard |
+|---|---|
+| ![Student Dashboard](screenshots/student-dashboard.png) | ![Faculty Dashboard](screenshots/faculty-dashboard.png) |
 
-- Unique indexes (created at start-up): user email, student email, and one attendance session per batch and date.
-  If your database already contains duplicates, remove them first or the app will not start.
-- Attendance cannot be marked for a future date. Admin can correct a saved session (Attendance page -> Edit attendance).
-- Admin can delete a wrongly recorded payment (Payments -> Payment Records); fee totals recalculate.
-- Deleting a student keeps their login (unlinked) and marks their approved application `CANCELLED`, so they can apply again.
+---
 
-## Tests
+## What It Does
 
-`./mvnw test` runs unit tests for the ownership rules (faculty), attendance rules, student deletion and the admission flow.
-`MarvellousFullstackPortalApplicationTests` needs a running MongoDB and the `ADMIN_*`/`JWT_SECRET` environment variables.
+| Role | Highlights |
+|---|---|
+| **Admin** | Dashboard, batches (schedule, syllabus, fees, open/close admissions), faculty and faculty logins, approve or reject admissions, attendance (including corrections), payments |
+| **Faculty** | Sees only their own batches and students; marks and reviews attendance |
+| **Student** | Registers, browses batches with syllabus and fees, applies, tracks the application, then sees batch, fee summary and attendance percentage |
+
+**Admission flow:** student registers → applies to an open batch → admin approves → the student record is created and linked to the login.
+
+---
+
+## Engineering Highlights
+
+- **Role-based security:** JWT authentication, BCrypt password hashing and endpoint authorization for three roles.
+- **Ownership rules:** faculty endpoints never accept a faculty ID. The server uses the logged-in user, so faculty cannot reach another faculty member's data. Students can only read their own records.
+- **Admin-created faculty accounts:** faculty cannot self-register, which prevents anyone from signing up with elevated access.
+- **Data integrity:** unique indexes for emails and for one attendance session per batch and date, no future-dated attendance, and duplicate admission applications blocked.
+- **Safe deletion:** removing a student keeps the login and cancels the approved application, so the person can apply again.
+- **Tested business rules:** unit tests for ownership, attendance, student deletion and the admission workflow.
+- **Deployment ready:** configuration through environment variables, a Dockerfile and a deployment guide.
+
+---
+
+## Quick Start
+
+**Requirements:** Java 21, Node.js, MongoDB (local or Atlas).
+
+**1. Backend** (from the repository root)
+
+```bash
+export ADMIN_NAME="Administrator"
+export ADMIN_EMAIL="admin@example.com"
+export ADMIN_PASSWORD="ChangeMe123!"
+export JWT_SECRET="a-long-random-string-of-at-least-32-characters"
+./mvnw spring-boot:run
+```
+
+On Windows PowerShell, set the variables with `$env:NAME="value"` and run `.\mvnw.cmd spring-boot:run`.
+
+**2. Frontend**
+
+```bash
+cd frontend
+npm install
+echo "VITE_API_BASE_URL=http://localhost:8080" > .env
+npm run dev
+```
+
+Open `http://localhost:5173` and sign in with the admin account above. 
+
+Run the unit tests with `./mvnw test`.
+
+---
+
+## Future Work
+
+Online payments, change-password and forgot-password flows, email verification and notifications, pagination, and reporting.
+
+---
+
+## Author
+
+**Sanika Satish Jagtap** · IT Engineering (AI & ML Honours)
